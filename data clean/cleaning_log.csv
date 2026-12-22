@@ -1,9 +1,0 @@
-issue,rows_before,rows_after,rows_affected,fix
-"Test orders (is_test=True, C_TEST_QA, GMV=1)",340249,339332,917,Dropped
-Mixed UTC/IST timestamps (legacy_pos = UTC),339332,339332,101970,Added 5h30m to legacy_pos rows; single column created_ist (IST)
-City spelling variants (13 raw values -> 4 cities),339332,339332,102084,Mapped to Bengaluru/Mumbai/Gurugram/Hyderabad
-Duplicate orders (same order_id in app + legacy_pos),339332,335647,3685,"Kept the app row, dropped the legacy copy (after tz + city fix the copies agree)"
-Refunds as negative rows (order_id suffix '-R'),335647,325642,10005,Removed negative rows; refund amount attached to the original order as refund_gmv
-Cancelled orders (no delivery),325642,325642,8661,"Kept in file with status; excluded from margin, AOV, on-time %"
-customers.csv city spellings,42000,42000,0,Mapped to canonical names
-experiment_assignment duplicate customers,42000,42000,0,None found
